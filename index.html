@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>for you — JN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="weather-day is-intro-active">
+  <!-- Opening Intro Overlay: Big JN Heart -> Shrinks & Flies Into the Tree -->
+  <div id="intro-overlay" class="intro-overlay" role="presentation">
+    <div id="intro-heart-wrap" class="intro-heart-wrap">
+      <svg class="intro-heart-svg" viewBox="0 0 220 205" aria-hidden="true">
+        <defs>
+          <radialGradient id="introHeartGrad" cx="40%" cy="32%" r="68%">
+            <stop offset="0%" stop-color="#ffdce9" />
+            <stop offset="52%" stop-color="#f79bc0" />
+            <stop offset="100%" stop-color="#d95f93" />
+          </radialGradient>
+        </defs>
+        <path
+          class="intro-heart-path"
+          d="M110 186 C104 181 20 128 20 66 C20 34 45 14 73 14 C91 14 103 24 110 37 C117 24 129 14 147 14 C175 14 200 34 200 66 C200 128 116 181 110 186 Z"
+          fill="url(#introHeartGrad)"
+          stroke="#fff4f8"
+          stroke-width="4"
+          stroke-linejoin="round"
+        />
+        <text
+          x="110"
+          y="108"
+          text-anchor="middle"
+          class="intro-heart-letters"
+        >JN</text>
+      </svg>
+      <p id="intro-caption" class="intro-caption">made this for you</p>
+    </div>
+  </div>
+
+  <!-- Main Interactive Fullscreen Scene -->
+  <main id="scene-stage" class="scene-stage" aria-label="Pink banyan tree meadow with 13 hanging notes">
+    <!-- Layer 1: Pink Sky, Mountains, Distant Waterfall & Meadow Background -->
+    <div id="bg-parallax" class="parallax-layer bg-parallax">
+      <img
+        id="scene-bg-img"
+        class="scene-bg-img"
+        src="images/pink-sky-waterfall.png"
+        alt="Pink sky, wildflower grass meadow, and distant cliff waterfall"
+      />
+      <div class="sky-atmosphere-tint" aria-hidden="true"></div>
+      <div class="sun-bloom-glow" aria-hidden="true"></div>
+      <!-- Live Twinkling Stars (visible in Night & Dusk) -->
+      <canvas id="stars-canvas" class="scene-canvas stars-canvas" aria-hidden="true"></canvas>
+      <!-- Live Animated Distant Waterfall, Mist & Shimmering Stream -->
+      <canvas id="waterfall-canvas" class="scene-canvas waterfall-canvas" aria-hidden="true"></canvas>
+    </div>
+
+    <!-- Layer 2: Drifting Far Petals & Background Fireflies -->
+    <canvas id="far-nature-canvas" class="scene-canvas far-nature-canvas" aria-hidden="true"></canvas>
+
+    <!-- Layer 3: Wide Center Pink Banyan Tree + Carved "JN" Heart + 13 Glowing Paper Cutouts -->
+    <div id="tree-parallax" class="parallax-layer tree-parallax">
+      <div id="tree-stage" class="tree-stage">
+        <div class="tree-ground-shadow" aria-hidden="true"></div>
+
+        <img
+          id="tree-img"
+          class="tree-img"
+          src="images/pink-banyan-tree.png"
+          alt="Pink banyan tree with carved designs and a JN heart on the trunk"
+          draggable="false"
+        />
+
+        <!-- Interactive Carved "JN" Heart Hotspot on the Trunk -->
+        <button
+          id="jn-heart-hotspot"
+          class="jn-heart-hotspot"
+          type="button"
+          aria-label="Tap the carved JN heart on the tree"
+          title="JN"
+        >
+          <span class="heart-pulse-ring" aria-hidden="true"></span>
+          <span class="heart-hover-tag">JN ♡</span>
+        </button>
+
+        <!-- 13 Hanging Glowing Paper-Cutout Cards -->
+        <div id="hanging-cards-layer" class="hanging-cards-layer" aria-label="13 hanging notes"></div>
+      </div>
+    </div>
+
+    <!-- Layer 4: Foreground Butterflies, Fireflies & Falling Petals -->
+    <canvas id="near-nature-canvas" class="scene-canvas near-nature-canvas" aria-hidden="true"></canvas>
+
+    <!-- Layer 5: Live Weather FX (Rain Streaks, Splash Ripples & Wind Mist) -->
+    <canvas id="weather-canvas" class="scene-canvas weather-canvas" aria-hidden="true"></canvas>
+
+    <!-- Layer 6: Live Swaying Foreground Grass & Wildflowers -->
+    <canvas id="grass-canvas" class="scene-canvas grass-canvas" aria-hidden="true"></canvas>
+
+    <!-- Layer 7: Click Hearts & Soft Sparkles -->
+    <canvas id="fx-canvas" class="scene-canvas fx-canvas" aria-hidden="true"></canvas>
+
+    <div class="dreamy-vignette" aria-hidden="true"></div>
+  </main>
+
+  <!-- Simple Human-Made Top-Left Corner Header (leaves the top of the tree open) -->
+  <header class="top-header">
+    <div class="title-tag">
+      <span class="title-jn">JN</span>
+      <span class="title-divider" aria-hidden="true"></span>
+      <div class="title-text-group">
+        <h1 class="site-title">little notes for you</h1>
+        <p class="site-subtitle">tap any hanging paper note on the tree</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Simple Heart Toast when Tapping the Carved JN Heart -->
+  <div id="heart-toast" class="heart-toast" role="status" aria-live="polite" hidden>
+    <span id="heart-toast-text" class="heart-toast-text">j + n, always.</span>
+  </div>
+
+  <!-- Clean Bottom Control Bar (Gift-Only: No Editor or Photo Upload Buttons) -->
+  <nav class="bottom-dock" aria-label="Scene controls">
+    <div class="progress-box" title="Notes opened so far">
+      <span id="progress-label">0 / 13 read</span>
+      <div class="progress-bar-track" aria-hidden="true">
+        <div id="progress-bar-fill" class="progress-bar-fill"></div>
+      </div>
+    </div>
+
+    <div class="dock-sep" aria-hidden="true"></div>
+
+    <button id="btn-next-unread" class="dock-btn dock-btn-primary" type="button">
+      next note
+    </button>
+
+    <div class="dock-sep" aria-hidden="true"></div>
+
+    <!-- Weather Switcher -->
+    <div class="weather-group" role="group" aria-label="Weather options">
+      <button class="weather-btn is-active" type="button" data-weather="day">pink day</button>
+      <button class="weather-btn" type="button" data-weather="dusk">dusk</button>
+      <button class="weather-btn" type="button" data-weather="rain">rainy</button>
+      <button class="weather-btn" type="button" data-weather="windy">windy</button>
+      <button class="weather-btn" type="button" data-weather="night">starry night</button>
+    </div>
+
+    <div class="dock-sep" aria-hidden="true"></div>
+
+    <div class="dock-extras">
+      <button id="btn-sound" class="dock-btn" type="button" aria-pressed="false" title="Turn soft background sound on or off">
+        sound: off
+      </button>
+      <button id="btn-shake-petals" class="dock-btn" type="button" title="Drop pink petals from the tree">
+        petals
+      </button>
+    </div>
+  </nav>
+
+  <!-- Simple Hand-Cut Glowing Paper Flashcard Modal -->
+  <div id="card-modal-backdrop" class="modal-backdrop" hidden>
+    <div class="card-modal-shell" role="dialog" aria-modal="true" aria-labelledby="modal-card-title">
+      <button id="btn-close-card-modal" class="modal-close-btn" type="button" aria-label="Close note">&times;</button>
+
+      <div class="card-stage-3d">
+        <div id="flip-card-inner" class="flip-card-inner" tabindex="0" role="button" aria-label="Tap paper note to flip and read">
+          <!-- FRONT OF HAND-CUT PAPER NOTE -->
+          <section class="paper-face paper-face-front">
+            <div class="paper-tape" aria-hidden="true"></div>
+            <div class="paper-sheet paper-sheet-front">
+              <div class="paper-top-meta">
+                <span id="front-card-number" class="paper-num">note 01 / 13</span>
+                <span id="front-special-mark" class="paper-special-mark" hidden>special one</span>
+                <svg class="drawn-heart-icon" viewBox="0 0 28 26" aria-hidden="true">
+                  <path d="M14 23 C12 21 3 15 3 8.5 C3 5 5.8 2.5 9 2.5 C11.2 2.5 13 3.8 14 5.6 C15 3.8 16.8 2.5 19 2.5 C22.2 2.5 25 5 25 8.5 C25 15 16 21 14 23 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+
+              <div class="paper-front-center">
+                <h2 id="modal-card-title" class="paper-front-title">you make my days better</h2>
+                <div class="hand-drawn-line" aria-hidden="true"></div>
+                <p id="front-card-hint" class="paper-front-sub">hanging on our pink tree</p>
+              </div>
+
+              <div class="paper-front-bottom">
+                <span class="tap-to-flip-text">tap paper to read &rarr;</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- BACK OF HAND-CUT PAPER NOTE (PERSONAL MESSAGE + SONG) -->
+          <section class="paper-face paper-face-back">
+            <div class="paper-tape" aria-hidden="true"></div>
+            <div class="paper-sheet paper-sheet-back">
+              <div class="paper-top-meta">
+                <span id="back-card-number" class="paper-num">note 01 of 13</span>
+                <span class="paper-jn-sign">jn ♡</span>
+              </div>
+
+              <h3 id="back-card-title" class="paper-back-heading">you make my days better</h3>
+
+              <div class="paper-note-body">
+                <p id="back-fact-text" class="paper-note-text"></p>
+              </div>
+
+              <div class="paper-song-section">
+                <div class="paper-song-label">song for this note</div>
+                <div class="paper-song-line">
+                  <span id="back-song-title" class="paper-song-title"></span>
+                  <span class="song-dash">&mdash;</span>
+                  <span id="back-song-artist" class="paper-song-artist"></span>
+                </div>
+                <div class="paper-song-links">
+                  <a id="link-youtube" class="plain-song-link" href="#" target="_blank" rel="noopener noreferrer">youtube</a>
+                  <span class="link-dot" aria-hidden="true">&middot;</span>
+                  <a id="link-spotify" class="plain-song-link" href="#" target="_blank" rel="noopener noreferrer">spotify</a>
+                  <span class="link-dot" aria-hidden="true">&middot;</span>
+                  <button id="btn-play-chime" class="plain-song-link plain-song-btn" type="button">play chime</button>
+                </div>
+              </div>
+
+              <div class="paper-back-footer">
+                <button id="btn-flip-back" class="mini-flip-btn" type="button">&larr; back to cover</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- Simple Prev / Next Controls -->
+      <div class="modal-nav-bar">
+        <button id="btn-prev-card" class="nav-simple-btn" type="button">&larr; prev</button>
+        <span id="modal-dots-indicator" class="modal-count-text">1 / 13</span>
+        <button id="btn-next-card" class="nav-simple-btn" type="button">next &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Secret Finale Note when All 13 Cards Are Read -->
+  <div id="finale-modal-backdrop" class="modal-backdrop" hidden>
+    <div class="finale-paper-modal" role="dialog" aria-modal="true" aria-labelledby="finale-title">
+      <div class="paper-tape" aria-hidden="true"></div>
+      <button id="btn-close-finale" class="modal-close-btn" type="button" aria-label="Close">&times;</button>
+      <p class="paper-num">all 13 notes read</p>
+      <h2 id="finale-title" class="finale-heading">thank you for reading all of them</h2>
+      <div class="hand-drawn-line" aria-hidden="true"></div>
+      <p class="finale-message">
+        I really hope these little notes made you smile today. Out of everyone I could have met, I'm genuinely so glad it was you.
+      </p>
+      <p class="finale-signoff">— j ♡ n</p>
+      <div class="finale-actions">
+        <button id="btn-finale-petals" class="dock-btn dock-btn-primary" type="button">drop petals</button>
+        <button id="btn-finale-done" class="dock-btn" type="button">back to tree</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
